@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+dist/
+build/
+.env
+# Run outputs (reports, checkpoints) stay local by default.
+runs/
+
+# Private working notes for Claude Code; kept out of the public repository.
+CLAUDE.md
+# Experiment inputs and outputs: datasets are never redistributed.
+data/
+results/
+
+# Cited papers for local reading; their licenses do not allow redistribution.
+paper/references/
+
+# macOS Finder metadata
+.DS_Store

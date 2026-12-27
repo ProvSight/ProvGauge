@@ -1,0 +1,8 @@
+{
+  "judges": [
+    {"label": "contains", "kind": "contains"},
+    {"label": "exact", "kind": "exact"},
+    {"label": "mock-llm", "provider": "mock", "model": "mock-judge"}
+  ],
+  "auditor": {"label": "mock-auditor", "provider": "mock", "model": "mock-auditor"}
+}

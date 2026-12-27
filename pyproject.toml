@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "provgauge"
+version = "0.1.0.dev0"
+description = "Open-source audit for RAG and agent-memory evaluations: Regime, Grader Audit, and Lift."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+# The core has no runtime dependencies. Each model adapter imports its SDK only
+# when a run selects it, so the offline path and the test suite need neither.
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ProvSight/ProvGauge"
+Issues = "https://github.com/ProvSight/ProvGauge/issues"
+
+[project.optional-dependencies]
+openai = ["openai>=1.40"]
+anthropic = ["anthropic>=0.40"]
+# The MCP server (`provgauge mcp`); mcp 2.x renamed FastMCP to MCPServer.
+mcp = ["mcp>=2.3,<3"]
+all = ["openai>=1.40", "anthropic>=0.40", "mcp>=2.3,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+provgauge = "provgauge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "B", "RUF", "ANN", "D1"]
+# Lists of report sentences join adjacent string literals on purpose.
+# Any is the honest type for raw JSON values and forwarded attributes.
+ignore = ["ISC004", "ANN401"]

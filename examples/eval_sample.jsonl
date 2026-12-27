@@ -1,0 +1,8 @@
+{"id": "e1", "question": "What is the capital of France?", "answer": "Paris", "system_answer": "Paris"}
+{"id": "e2", "question": "Which gas do plants absorb from the air?", "answer": ["carbon dioxide", "CO2"], "system_answer": "Plants absorb carbon dioxide."}
+{"id": "e3", "question": "Who wrote Pride and Prejudice?", "answer": "Jane Austen", "system_answer": "Austen"}
+{"id": "e4", "question": "What is the boiling point of water at sea level in Celsius?", "answer": "100", "system_answer": "100 degrees Celsius"}
+{"id": "e5", "question": "Which planet is largest?", "answer": "Jupiter", "system_answer": "Saturn"}
+{"id": "e6", "question": "What is the chemical symbol for gold?", "answer": "Au", "system_answer": "Au"}
+{"id": "e7", "question": "What was the refund limit in the 2024 policy?", "answer": "$500", "system_answer": "I don't know."}
+{"id": "e8", "question": "How many legs does a spider have?", "answer": "eight", "system_answer": "8"}

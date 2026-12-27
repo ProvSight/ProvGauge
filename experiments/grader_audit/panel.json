@@ -1,0 +1,11 @@
+{
+  "judges": [
+    {"label": "haiku", "provider": "anthropic", "model": "claude-haiku-5-5", "api_key_env": "ANTHROPIC_API_KEY"},
+    {"label": "gpt", "provider": "openai-compat", "model": "gpt-5-mini", "base_url": "https://api.openai.com/v1",
+     "api_key_env": "OPENAI_API_KEY", "max_tokens": 2048, "max_tokens_param": "max_completion_tokens"},
+    {"label": "gemini", "provider": "openai-compat", "model": "google/gemini-3.8-flash",
+     "base_url": "https://aiplatform.googleapis.com/v1/projects/${GCP_PROJECT}/locations/global/endpoints/openapi",
+     "api_key_env": "VERTEX_ADC_TOKEN", "max_tokens": 2048}
+  ],
+  "auditor": {"label": "opus", "provider": "anthropic", "model": "claude-opus-5-5", "api_key_env": "ANTHROPIC_API_KEY"}
+}
