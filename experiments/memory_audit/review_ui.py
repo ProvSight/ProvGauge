@@ -326,13 +326,13 @@ def handler(sheet: Sheet, corpus: Corpus) -> type[BaseHTTPRequestHandler]:
                 try:
                     row = self._row(params)
                     if url.path == "/api/conversation":
-                        body = {"turns": corpus.conversation(row)}
+                        data = {"turns": corpus.conversation(row)}
                     else:
-                        body = {"hits": corpus.search(row, params.get("q", [""])[0])}
+                        data = {"hits": corpus.search(row, params.get("q", [""])[0])}
                 except KeyError as exc:
                     self._send(400, str(exc).strip("'\"").encode(), "text/plain")
                     return
-                self._send(200, json.dumps(body).encode(), "application/json")
+                self._send(200, json.dumps(data).encode(), "application/json")
             elif url.path == "/api/corpus":
                 self._send(200, json.dumps({"loaded": bool(corpus.turns)}).encode(), "application/json")
             elif self.path == "/":

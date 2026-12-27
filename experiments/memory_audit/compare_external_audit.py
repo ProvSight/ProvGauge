@@ -47,6 +47,7 @@ import re
 import sys
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -148,7 +149,7 @@ def main() -> None:
     b = len(defective - ext_error)
     c = len((reviewed - defective) & ext_error)
     d = len(reviewed) - a - b - c
-    result = {
+    result: dict[str, Any] = {
         "keys": len(keys),
         "external_errors_in_keys": len(ext_error),
         "external_citation_only_in_keys": len(ext_citation),

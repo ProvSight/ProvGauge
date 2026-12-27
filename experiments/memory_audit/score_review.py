@@ -17,6 +17,7 @@ import csv
 import json
 import math
 from pathlib import Path
+from typing import Any
 
 
 def wilson(k: int, n: int) -> tuple[float, float]:
@@ -51,12 +52,12 @@ for row in rows:
     if row["key_problem"].strip():
         flagged.append((item, row["key_problem"].strip()))
 
-out = {"graded": len(human), "skipped": skipped, "key_problems": flagged, "groups": {}}
+out: dict[str, Any] = {"graded": len(human), "skipped": skipped, "key_problems": flagged, "groups": {}}
 for kind in ("dispute", "control"):
     items = [i for i in human if key[i]["kind"] == kind]
     if not items:
         continue
-    group = {"n": len(items), "human_correct": sum(human[i] for i in items)}
+    group: dict[str, Any] = {"n": len(items), "human_correct": sum(human[i] for i in items)}
     judges = {"lift_judge": lambda r: r["lift_judge"], "gpt": lambda r: r["gpt"],
               "majority": lambda r: r["gpt"] if r["gpt"] == r["lift_judge"] else r["opus"]}
     if kind == "dispute":

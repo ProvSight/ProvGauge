@@ -24,6 +24,7 @@ import json
 import sys
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 import provgauge.diagnostics.lift as bm
 from provgauge.stats import holm
@@ -74,7 +75,7 @@ def bound_run(run: Path, ids: list[str], settings: bm.Settings) -> dict:
     questions removed, for every grade set."""
     rows, regraded = load_run(run)
     present = [i for i in ids if i in rows]
-    out = {"questions": len(rows), "defective_present": present,
+    out: dict[str, Any] = {"questions": len(rows), "defective_present": present,
            "judged_answers_set": sum(judged(r) for i in present for r in rows[i].values()), "schemes": {}}
     for scheme in SCHEMES:
         base = {i: {a: (replace(r, correct=final_grade(regraded[r.key], scheme)) if r.key in regraded else r)

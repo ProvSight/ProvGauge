@@ -323,7 +323,7 @@ def run_lift(
     tiers = [t for t in TIERS if graded and tier_missing[t] == 0]
     # With zero query-time model tokens on every question, the query tier repeats the evidence
     # tier at the same budgets; it would only cost calls and weaken the Holm adjustment.
-    query_same_as_evidence = "query" in tiers and all(c.trace.aux_tokens == 0 for c in graded)
+    query_same_as_evidence = "query" in tiers and all(c.trace is not None and c.trace.aux_tokens == 0 for c in graded)
     if query_same_as_evidence:
         tiers.remove("query")
 
@@ -497,7 +497,7 @@ def question_log(cases: list[ValidationCase], findings: list[Finding]) -> list[d
         by_id.setdefault(d["id"], {})[d["arm"]] = d
     out = []
     for case in cases:
-        arms = by_id.get(case.id)
+        arms = by_id.get(case.id, {})
         if not arms:
             continue
 

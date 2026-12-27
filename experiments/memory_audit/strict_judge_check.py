@@ -109,9 +109,10 @@ def run_graded(items: list[tuple[str, str, list[str], str]], judge: LLMJudge, la
 
 def rate(k: int, n: int) -> dict[str, Any]:
     """Returns a count, its share, and the Wilson 95% interval."""
-    lo, hi = wilson_interval(k, n) if n else (None, None)
-    return {"k": k, "n": n, "share": round(k / n, 3) if n else None,
-            "ci95": [round(lo, 3), round(hi, 3)] if n else None}
+    if not n:
+        return {"k": k, "n": n, "share": None, "ci95": None}
+    lo, hi = wilson_interval(k, n)
+    return {"k": k, "n": n, "share": round(k / n, 3), "ci95": [round(lo, 3), round(hi, 3)]}
 
 
 def screen(args: argparse.Namespace, cands: list[dict], guard: CostGuard) -> dict:
@@ -178,7 +179,7 @@ def mem0_stage(args: argparse.Namespace, cand: dict, guard: CostGuard) -> dict:
     tiers = [t for t in bm.TIERS if t in present and t != "query"]
     category = {i: int(c.raw.get("category", 0)) for i, c in cases.items()}
     settings = bm.Settings(candidates=700)
-    schemes = {"selected": score(rows, swapped, "lift_judge", tiers, settings, category),
+    schemes: dict[str, Any] = {"selected": score(rows, swapped, "lift_judge", tiers, settings, category),
                "haiku": score(rows, regraded, "lift_judge", tiers, settings, category),
                "majority": score(rows, regraded, "majority", tiers, settings, category)}
 
@@ -187,7 +188,7 @@ def mem0_stage(args: argparse.Namespace, cand: dict, guard: CostGuard) -> dict:
 
     ev_bases = [f"{b}@evidence" for b in bm.BASELINES]
     sel_client = by_arm["client"]["selected"]["share"]
-    criterion = {
+    criterion: dict[str, Any] = {
         "rejects_more_of_mem0": all(sel_client > by_arm[b]["selected"]["share"] for b in ev_bases),
         "difference_drop_points": {b: round(100 * (diff("majority", b) - diff("selected", b)), 1)
                                    for b in bm.BASELINES},
