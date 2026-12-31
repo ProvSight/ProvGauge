@@ -4,8 +4,10 @@ ProvGauge audits RAG and agent-memory evaluations. It runs on your own system an
 data and reports whether your evaluation metrics can measure what they claim, with
 the method, limitations, and a reproduce command attached to every number.
 
-Status: early development (0.1.0.dev0). ProvGauge Regime, ProvGauge Grader Audit, and ProvGauge Lift work today. Further
+**Status**: early development (0.1.0.dev0). ProvGauge Regime, ProvGauge Grader Audit, and ProvGauge Lift work today. Further
 diagnostics follow in the order listed under "Diagnostics".
+  
+**Preprint**: [Auditing RAG and Agent-Memory Evaluations with Measured Error Rates](https://doi.org/10.48550/arXiv.2612.43880) on arXiv.
 
 ## ProvGauge Regime shows whether retrieval metrics mean anything on your questions
 
