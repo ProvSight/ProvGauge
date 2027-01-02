@@ -8,6 +8,8 @@ the method, limitations, and a reproduce command attached to every number.
 their commands, options, input format, and report fields change only with a new major
 version. Further diagnostics follow in the order listed under "Diagnostics".
 
+**Project page**: https://www.provsight.com/provgauge/
+
 **Preprint**: [Auditing RAG and Agent-Memory Evaluations with Measured Error Rates](https://doi.org/10.48550/arXiv.2612.43880) on arXiv.
 The preprint's runs used the development version 0.1.0.dev0, which each run's `report.json`
 records. Version 1.0.0 has the same commands, options, input format, and report fields, and
@@ -379,6 +381,12 @@ checkpoints stay in the `--out` folder.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately as described in
 [SECURITY.md](SECURITY.md).
+
+## Maintainer
+
+ProvSight LLC maintains ProvGauge. The [project page](https://www.provsight.com/provgauge/)
+describes ProvSight's validation service, which uses ProvGauge and delivers a report and a
+signed attestation of the examination.
 
 ## License
 

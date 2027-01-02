@@ -14,6 +14,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.urls]
+Homepage = "https://www.provsight.com/provgauge/"
 Repository = "https://github.com/ProvSight/ProvGauge"
 Issues = "https://github.com/ProvSight/ProvGauge/issues"
 
